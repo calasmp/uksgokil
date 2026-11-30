@@ -61,7 +61,7 @@
                             <a href="{{ route('kunjungan.show', $k) }}" class="btn btn-sm btn-info text-white">Detail</a>
                             <a href="{{ route('kunjungan.edit', $k) }}" class="btn btn-sm btn-warning">Ubah</a>
                             <form action="{{ route('kunjungan.destroy', $k) }}" method="POST" class="d-inline"
-                                  onsubmit="return confirm('Yakin hapus data kunjungan ini? Stok obat akan dikembalikan.')">
+                                  onsubmit="return confirm('Yakin hapus data kunjungan ini?')">
                                 @csrf
                                 @method('DELETE')
                                 <button class="btn btn-sm btn-danger">Hapus</button>

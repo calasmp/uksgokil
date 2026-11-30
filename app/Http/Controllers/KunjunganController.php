@@ -116,11 +116,8 @@ class KunjunganController extends Controller
 
     public function destroy(Kunjungan $kunjungan)
     {
-        DB::transaction(function () use ($kunjungan) {
-            Obat::where('id', $kunjungan->obat_id)->increment('stok', $kunjungan->jumlah_obat);
-            $kunjungan->delete();
-        });
+        $kunjungan->delete();
 
-        return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dihapus, stok obat dikembalikan.');
+        return redirect()->route('kunjungan.index')->with('success', 'Data kunjungan berhasil dihapus.');
     }
 }
