@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Obat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ObatController extends Controller
 {
@@ -15,6 +16,7 @@ class ObatController extends Controller
             'jumlah_stok'        => ['required', 'integer', 'min:0'],
             'satuan'             => ['required', 'max:20'],
             'tanggal_kadaluarsa' => ['required', 'date'],
+            'foto'               => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -29,6 +31,10 @@ class ObatController extends Controller
             'satuan.required'             => 'Satuan wajib diisi.',
             'tanggal_kadaluarsa.required' => 'Tanggal kadaluarsa wajib diisi.',
             'tanggal_kadaluarsa.date'     => 'Tanggal kadaluarsa tidak valid.',
+            'foto.image'                  => 'File harus berupa gambar.',
+            'foto.mimes'                  => 'Foto harus berformat jpg, jpeg, png, atau webp.',
+            'foto.max'                    => 'Ukuran foto maksimal 2 MB.',
+            'foto.uploaded'               => 'Foto gagal diunggah, ukuran maksimal 2 MB.',
         ];
     }
 
@@ -55,7 +61,13 @@ class ObatController extends Controller
 
     public function store(Request $request)
     {
-        Obat::create($request->validate($this->rules(), $this->messages()));
+        $validated = $request->validate($this->rules(), $this->messages());
+
+        if ($request->hasFile('foto')) {
+            $validated['foto'] = $request->file('foto')->store('obat', 'public');
+        }
+
+        Obat::create($validated);
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil ditambahkan.');
     }
@@ -74,7 +86,20 @@ class ObatController extends Controller
 
     public function update(Request $request, Obat $obat)
     {
-        $obat->update($request->validate($this->rules(), $this->messages()));
+        $validated = $request->validate($this->rules(), $this->messages());
+        unset($validated['foto']);
+
+        if ($request->hasFile('foto')) {
+            if ($obat->foto) {
+                Storage::disk('public')->delete($obat->foto);
+            }
+            $validated['foto'] = $request->file('foto')->store('obat', 'public');
+        } elseif ($request->boolean('hapus_foto') && $obat->foto) {
+            Storage::disk('public')->delete($obat->foto);
+            $validated['foto'] = null;
+        }
+
+        $obat->update($validated);
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil diubah.');
     }
@@ -83,6 +108,10 @@ class ObatController extends Controller
     {
         if ($obat->kunjungan()->exists()) {
             return back()->with('error', 'Obat tidak bisa dihapus karena sudah tercatat di data kunjungan.');
+        }
+
+        if ($obat->foto) {
+            Storage::disk('public')->delete($obat->foto);
         }
 
         $obat->delete();

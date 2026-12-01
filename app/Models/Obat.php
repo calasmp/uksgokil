@@ -8,7 +8,7 @@ class Obat extends Model
 {
     protected $table = 'obat';
 
-    protected $fillable = ['nama_obat', 'kategori', 'jumlah_stok', 'satuan', 'tanggal_kadaluarsa'];
+    protected $fillable = ['nama_obat', 'kategori', 'jumlah_stok', 'satuan', 'tanggal_kadaluarsa', 'foto'];
 
     protected $casts = [
         'tanggal_kadaluarsa' => 'date',

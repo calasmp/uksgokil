@@ -26,6 +26,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>No</th>
+                        <th>Foto</th>
                         <th>Nama Obat</th>
                         <th>Kategori</th>
                         <th>Jumlah Stok</th>
@@ -37,6 +38,15 @@
                 @forelse ($dataObat as $o)
                     <tr>
                         <td>{{ $dataObat->firstItem() + $loop->index }}</td>
+                        <td>
+                            @if ($o->foto)
+                                <img src="{{ asset('storage/' . $o->foto) }}" alt="{{ $o->nama_obat }}" class="rounded border" style="width: 56px; height: 56px; object-fit: cover">
+                            @else
+                                <div class="rounded border bg-light text-muted d-flex align-items-center justify-content-center" style="width: 56px; height: 56px">
+                                    <i class="bi bi-capsule"></i>
+                                </div>
+                            @endif
+                        </td>
                         <td>{{ $o->nama_obat }}</td>
                         <td>{{ $o->kategori }}</td>
                         <td>
@@ -61,7 +71,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center text-muted">Belum ada data obat.</td>
+                        <td colspan="7" class="text-center text-muted">Belum ada data obat.</td>
                     </tr>
                 @endforelse
                 </tbody>

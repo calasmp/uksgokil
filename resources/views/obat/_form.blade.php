@@ -38,3 +38,20 @@
         @error('tanggal_kadaluarsa') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 </div>
+
+<div class="mb-3">
+    <label class="form-label">Foto Obat (opsional)</label>
+    @if (!empty($obat->foto))
+        <div class="mb-2">
+            <img src="{{ asset('storage/' . $obat->foto) }}" alt="{{ $obat->nama_obat }}" class="img-thumbnail" style="max-height: 120px">
+        </div>
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" name="hapus_foto" value="1" id="hapus_foto">
+            <label class="form-check-label" for="hapus_foto">Hapus foto ini</label>
+        </div>
+    @endif
+    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp"
+           class="form-control @error('foto') is-invalid @enderror">
+    <div class="form-text">Format jpg, jpeg, png, atau webp. Maksimal 2 MB.{{ !empty($obat->foto) ? ' Pilih file baru untuk mengganti foto.' : '' }}</div>
+    @error('foto') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>
