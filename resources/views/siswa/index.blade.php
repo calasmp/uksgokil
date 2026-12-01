@@ -3,8 +3,11 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Data Siswa</h4>
-    <a href="{{ route('siswa.create') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Tambah Siswa</a>
+    <div>
+        <h4 class="judul-halaman">Data Siswa</h4>
+        <small class="text-muted">Daftar siswa yang terdaftar di UKS</small>
+    </div>
+    <a href="{{ route('siswa.create') }}" class="btn btn-success">Tambah Siswa</a>
 </div>
 
 <div class="card">
@@ -14,7 +17,7 @@
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama, kelas, no HP...">
             </div>
             <div class="col-auto">
-                <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
+                <button class="btn btn-outline-secondary">Cari</button>
                 @if (request('q'))
                     <a href="{{ route('siswa.index') }}" class="btn btn-link">Reset</a>
                 @endif

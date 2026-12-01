@@ -3,8 +3,11 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Data Obat</h4>
-    <a href="{{ route('obat.create') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Tambah Obat</a>
+    <div>
+        <h4 class="judul-halaman">Data Obat</h4>
+        <small class="text-muted">Daftar obat dan perlengkapan P3K beserta stoknya</small>
+    </div>
+    <a href="{{ route('obat.create') }}" class="btn btn-success">Tambah Obat</a>
 </div>
 
 <div class="card">
@@ -14,7 +17,7 @@
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama obat / kategori...">
             </div>
             <div class="col-auto">
-                <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
+                <button class="btn btn-outline-secondary">Cari</button>
                 @if (request('q'))
                     <a href="{{ route('obat.index') }}" class="btn btn-link">Reset</a>
                 @endif
@@ -42,8 +45,8 @@
                             @if ($o->foto)
                                 <img src="{{ asset('storage/' . $o->foto) }}" alt="{{ $o->nama_obat }}" class="rounded border" style="width: 56px; height: 56px; object-fit: cover">
                             @else
-                                <div class="rounded border bg-light text-muted d-flex align-items-center justify-content-center" style="width: 56px; height: 56px">
-                                    <i class="bi bi-capsule"></i>
+                                <div class="rounded border bg-light text-muted d-flex align-items-center justify-content-center text-center" style="width: 56px; height: 56px; font-size: .65rem">
+                                    Tanpa foto
                                 </div>
                             @endif
                         </td>

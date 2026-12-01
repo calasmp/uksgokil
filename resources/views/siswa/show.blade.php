@@ -4,11 +4,13 @@
 @section('content')
 <div class="card mb-3">
     <div class="card-body">
-        <h4>{{ $siswa->nama }}</h4>
-        <p class="mb-0 text-muted">
-            Kelas: {{ $siswa->kelas }} &middot; Jurusan: {{ $siswa->jurusan }} &middot;
-            {{ $siswa->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }} &middot; No HP: {{ $siswa->no_hp }}
-        </p>
+        <h4 class="judul-halaman mb-3">{{ $siswa->nama }}</h4>
+        <div class="row g-3 text-muted">
+            <div class="col-6 col-md-3"><div class="small">Kelas</div><div class="fw-semibold text-dark">{{ $siswa->kelas }}</div></div>
+            <div class="col-6 col-md-3"><div class="small">Jurusan</div><div class="fw-semibold text-dark">{{ $siswa->jurusan }}</div></div>
+            <div class="col-6 col-md-3"><div class="small">Jenis Kelamin</div><div class="fw-semibold text-dark">{{ $siswa->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</div></div>
+            <div class="col-6 col-md-3"><div class="small">No HP</div><div class="fw-semibold text-dark">{{ $siswa->no_hp }}</div></div>
+        </div>
     </div>
 </div>
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo UKS Gokil">
+    <path d="M32 3 L56 11 V30 C56 45 46 56 32 61 C18 56 8 45 8 30 V11 Z" fill="#ffffff" stroke="#146c43" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 9 L51 15.5 V30 C51 42 43 51 32 55.5 C21 51 13 42 13 30 V15.5 Z" fill="#146c43"/>
+    <rect x="27" y="17" width="10" height="30" rx="2" fill="#ffffff"/>
+    <rect x="17" y="27" width="30" height="10" rx="2" fill="#ffffff"/>
+</svg>

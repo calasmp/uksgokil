@@ -7,16 +7,24 @@
         @if ($obat->foto)
             <img src="{{ asset('storage/' . $obat->foto) }}" alt="{{ $obat->nama_obat }}" class="img-thumbnail" style="width: 140px; height: 140px; object-fit: cover">
         @endif
-        <div>
-            <h4>{{ $obat->nama_obat }}</h4>
-            <p class="mb-0 text-muted">
-                Kategori: {{ $obat->kategori }} &middot; Stok:
-                <span class="badge {{ $obat->jumlah_stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $obat->jumlah_stok }} {{ $obat->satuan }}</span>
-                &middot; Kadaluarsa: {{ $obat->tanggal_kadaluarsa->format('d-m-Y') }}
-                @if ($obat->tanggal_kadaluarsa->isPast())
-                    <span class="badge bg-danger">Kadaluarsa</span>
-                @endif
-            </p>
+        <div class="flex-grow-1">
+            <h4 class="judul-halaman mb-3">{{ $obat->nama_obat }}</h4>
+            <div class="row g-3 text-muted">
+                <div class="col-6 col-md-4"><div class="small">Kategori</div><div class="fw-semibold text-dark">{{ $obat->kategori }}</div></div>
+                <div class="col-6 col-md-4">
+                    <div class="small">Jumlah Stok</div>
+                    <span class="badge {{ $obat->jumlah_stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $obat->jumlah_stok }} {{ $obat->satuan }}</span>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="small">Tanggal Kadaluarsa</div>
+                    <div class="fw-semibold text-dark">
+                        {{ $obat->tanggal_kadaluarsa->format('d-m-Y') }}
+                        @if ($obat->tanggal_kadaluarsa->isPast())
+                            <span class="badge bg-danger">Kadaluarsa</span>
+                        @endif
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

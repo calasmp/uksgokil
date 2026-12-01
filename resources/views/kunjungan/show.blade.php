@@ -11,7 +11,8 @@
             <tr><th>Kelas / Jurusan</th><td>{{ $kunjungan->siswa->kelas }} / {{ $kunjungan->siswa->jurusan }}</td></tr>
             <tr><th>No HP</th><td>{{ $kunjungan->siswa->no_hp }}</td></tr>
             <tr><th>Keluhan</th><td>{{ $kunjungan->keluhan }}</td></tr>
-            <tr><th>Obat</th><td>{{ $kunjungan->obat->nama_obat }} &times; {{ $kunjungan->jumlah_obat }} {{ $kunjungan->obat->satuan }}</td></tr>
+            <tr><th>Obat</th><td>{{ $kunjungan->obat->nama_obat }}</td></tr>
+            <tr><th>Jumlah Obat</th><td>{{ $kunjungan->jumlah_obat }} {{ $kunjungan->obat->satuan }}</td></tr>
         </table>
         <a href="{{ route('kunjungan.edit', $kunjungan) }}" class="btn btn-warning">Ubah</a>
         <a href="{{ route('kunjungan.index') }}" class="btn btn-secondary">Kembali</a>

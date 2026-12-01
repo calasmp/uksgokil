@@ -3,15 +3,14 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Data Kunjungan UKS</h4>
-    <div class="d-flex gap-2">
-        <a href="{{ route('kunjungan.pdf', request()->only('q')) }}" class="btn btn-outline-danger">
-            <i class="bi bi-file-earmark-pdf"></i> PDF
-        </a>
-        <a href="{{ route('kunjungan.excel', request()->only('q')) }}" class="btn btn-outline-success">
-            <i class="bi bi-file-earmark-excel"></i> Excel
-        </a>
-        <a href="{{ route('kunjungan.create') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Catat Kunjungan</a>
+    <div>
+        <h4 class="judul-halaman">Data Kunjungan</h4>
+        <small class="text-muted">Riwayat kunjungan siswa dan obat yang diberikan</small>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ route('kunjungan.pdf', request()->only('q')) }}" class="btn btn-outline-danger">Export PDF</a>
+        <a href="{{ route('kunjungan.excel', request()->only('q')) }}" class="btn btn-outline-success">Export Excel</a>
+        <a href="{{ route('kunjungan.create') }}" class="btn btn-success">Catat Kunjungan</a>
     </div>
 </div>
 
@@ -22,7 +21,7 @@
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama siswa / obat / keluhan...">
             </div>
             <div class="col-auto">
-                <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
+                <button class="btn btn-outline-secondary">Cari</button>
                 @if (request('q'))
                     <a href="{{ route('kunjungan.index') }}" class="btn btn-link">Reset</a>
                 @endif
