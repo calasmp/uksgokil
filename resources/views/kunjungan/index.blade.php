@@ -4,11 +4,11 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">Data Kunjungan UKS</h4>
-       <div class="d-flex gap-2">
-        <a href="{{ route('kunjungan.pdf', request()->only('dari', 'sampai')) }}" class="btn btn-outline-danger">
+    <div class="d-flex gap-2">
+        <a href="{{ route('kunjungan.pdf', request()->only('q')) }}" class="btn btn-outline-danger">
             <i class="bi bi-file-earmark-pdf"></i> PDF
         </a>
-        <a href="{{ route('kunjungan.excel', request()->only('dari', 'sampai')) }}" class="btn btn-outline-success">
+        <a href="{{ route('kunjungan.excel', request()->only('q')) }}" class="btn btn-outline-success">
             <i class="bi bi-file-earmark-excel"></i> Excel
         </a>
         <a href="{{ route('kunjungan.create') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Catat Kunjungan</a>
@@ -19,17 +19,11 @@
     <div class="card-body">
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-4">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama siswa / keluhan...">
-            </div>
-            <div class="col-md-3">
-                <input type="date" name="dari" value="{{ request('dari') }}" class="form-control" title="Dari tanggal">
-            </div>
-            <div class="col-md-3">
-                <input type="date" name="sampai" value="{{ request('sampai') }}" class="form-control" title="Sampai tanggal">
+                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama siswa / obat / keluhan...">
             </div>
             <div class="col-auto">
-                <button class="btn btn-outline-secondary"><i class="bi bi-funnel"></i> Filter</button>
-                @if (request('q') || request('dari') || request('sampai'))
+                <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
+                @if (request('q'))
                     <a href="{{ route('kunjungan.index') }}" class="btn btn-link">Reset</a>
                 @endif
             </div>
@@ -45,6 +39,7 @@
                         <th>Kelas</th>
                         <th>Keluhan</th>
                         <th>Obat</th>
+                        <th>Jumlah</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -52,11 +47,12 @@
                 @forelse ($dataKunjungan as $k)
                     <tr>
                         <td>{{ $dataKunjungan->firstItem() + $loop->index }}</td>
-                        <td class="text-nowrap">{{ $k->tanggal_kunjungan->format('d-m-Y H:i') }}</td>
+                        <td class="text-nowrap">{{ $k->tanggal_kunjungan->format('d-m-Y') }}</td>
                         <td>{{ $k->siswa->nama }}</td>
                         <td>{{ $k->siswa->kelas }}</td>
                         <td>{{ Str::limit($k->keluhan, 40) }}</td>
-                        <td>{{ $k->obat->nama_obat }} ({{ $k->jumlah_obat }})</td>
+                        <td>{{ $k->obat->nama_obat }}</td>
+                        <td>{{ $k->jumlah_obat }} {{ $k->obat->satuan }}</td>
                         <td class="text-nowrap">
                             <a href="{{ route('kunjungan.show', $k) }}" class="btn btn-sm btn-info text-white">Detail</a>
                             <a href="{{ route('kunjungan.edit', $k) }}" class="btn btn-sm btn-warning">Ubah</a>
@@ -70,7 +66,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted">Belum ada data kunjungan.</td>
+                        <td colspan="8" class="text-center text-muted">Belum ada data kunjungan.</td>
                     </tr>
                 @endforelse
                 </tbody>

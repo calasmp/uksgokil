@@ -6,8 +6,12 @@
     <div class="card-body">
         <h4>{{ $obat->nama_obat }}</h4>
         <p class="mb-0 text-muted">
-            Jenis: {{ $obat->jenis }} &middot; Stok:
-            <span class="badge {{ $obat->stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $obat->stok }} {{ $obat->satuan }}</span>
+            Kategori: {{ $obat->kategori }} &middot; Stok:
+            <span class="badge {{ $obat->jumlah_stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $obat->jumlah_stok }} {{ $obat->satuan }}</span>
+            &middot; Kadaluarsa: {{ $obat->tanggal_kadaluarsa->format('d-m-Y') }}
+            @if ($obat->tanggal_kadaluarsa->isPast())
+                <span class="badge bg-danger">Kadaluarsa</span>
+            @endif
         </p>
     </div>
 </div>
@@ -28,7 +32,7 @@
                 <tbody>
                 @forelse ($obat->kunjungan as $k)
                     <tr>
-                        <td>{{ $k->tanggal_kunjungan->format('d-m-Y H:i') }}</td>
+                        <td>{{ $k->tanggal_kunjungan->format('d-m-Y') }}</td>
                         <td>{{ $k->siswa->nama }}</td>
                         <td>{{ $k->keluhan }}</td>
                         <td>{{ $k->jumlah_obat }} {{ $obat->satuan }}</td>

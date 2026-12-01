@@ -6,8 +6,8 @@
     <div class="card-body">
         <h4>{{ $siswa->nama }}</h4>
         <p class="mb-0 text-muted">
-            NIS: {{ $siswa->nis }} &middot; Kelas: {{ $siswa->kelas }} &middot;
-            {{ $siswa->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}
+            Kelas: {{ $siswa->kelas }} &middot; Jurusan: {{ $siswa->jurusan }} &middot;
+            {{ $siswa->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }} &middot; No HP: {{ $siswa->no_hp }}
         </p>
     </div>
 </div>
@@ -28,7 +28,7 @@
                 <tbody>
                 @forelse ($siswa->kunjungan as $k)
                     <tr>
-                        <td>{{ $k->tanggal_kunjungan->format('d-m-Y H:i') }}</td>
+                        <td>{{ $k->tanggal_kunjungan->format('d-m-Y') }}</td>
                         <td>{{ $k->keluhan }}</td>
                         <td>{{ $k->obat->nama_obat }}</td>
                         <td>{{ $k->jumlah_obat }} {{ $k->obat->satuan }}</td>

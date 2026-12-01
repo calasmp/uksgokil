@@ -24,21 +24,20 @@ class KunjunganExport implements FromCollection, WithHeadings, WithMapping, Shou
 
     public function headings(): array
     {
-        return ['No', 'Tanggal', 'NIS', 'Nama Siswa', 'Kelas', 'Keluhan', 'Obat', 'Jumlah', 'Tindakan'];
+        return ['No', 'Tanggal', 'Nama Siswa', 'Kelas', 'Jurusan', 'Keluhan', 'Obat', 'Jumlah'];
     }
 
     public function map(mixed $row): array
     {
         return [
             ++$this->no,
-            $row->tanggal_kunjungan->format('d-m-Y H:i'),
-            $row->siswa->nis,
+            $row->tanggal_kunjungan->format('d-m-Y'),
             $row->siswa->nama,
             $row->siswa->kelas,
+            $row->siswa->jurusan,
             $row->keluhan,
             $row->obat->nama_obat,
             $row->jumlah_obat . ' ' . $row->obat->satuan,
-            $row->tindakan ?? '-',
         ];
     }
 }

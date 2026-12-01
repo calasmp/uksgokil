@@ -12,10 +12,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('siswa_id')->constrained('siswa')->cascadeOnDelete();
             $table->foreignId('obat_id')->constrained('obat')->restrictOnDelete();
-            $table->dateTime('tanggal_kunjungan');
+            $table->date('tanggal_kunjungan');
             $table->text('keluhan');
-            $table->text('tindakan')->nullable();
-            $table->integer('jumlah_obat')->default(1);
+            $table->integer('jumlah_obat');
             $table->timestamps();
         });
     }

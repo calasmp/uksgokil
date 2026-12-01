@@ -11,7 +11,7 @@
     <div class="card-body">
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-4">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama, NIS, kelas...">
+                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama, kelas, no HP...">
             </div>
             <div class="col-auto">
                 <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
@@ -26,10 +26,11 @@
                 <thead class="table-light">
                     <tr>
                         <th>No</th>
-                        <th>NIS</th>
                         <th>Nama</th>
                         <th>Kelas</th>
-                        <th>L/P</th>
+                        <th>Jurusan</th>
+                        <th>Jenis Kelamin</th>
+                        <th>No HP</th>
                         <th>Kunjungan</th>
                         <th>Aksi</th>
                     </tr>
@@ -38,10 +39,11 @@
                 @forelse ($dataSiswa as $s)
                     <tr>
                         <td>{{ $dataSiswa->firstItem() + $loop->index }}</td>
-                        <td>{{ $s->nis }}</td>
                         <td>{{ $s->nama }}</td>
                         <td>{{ $s->kelas }}</td>
-                        <td>{{ $s->jenis_kelamin }}</td>
+                        <td>{{ $s->jurusan }}</td>
+                        <td>{{ $s->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</td>
+                        <td>{{ $s->no_hp }}</td>
                         <td>{{ $s->kunjungan_count }}x</td>
                         <td class="text-nowrap">
                             <a href="{{ route('siswa.show', $s) }}" class="btn btn-sm btn-info text-white">Detail</a>
@@ -56,7 +58,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted">Belum ada data siswa.</td>
+                        <td colspan="8" class="text-center text-muted">Belum ada data siswa.</td>
                     </tr>
                 @endforelse
                 </tbody>

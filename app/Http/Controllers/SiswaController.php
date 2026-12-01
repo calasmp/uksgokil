@@ -7,24 +7,26 @@ use Illuminate\Http\Request;
 
 class SiswaController extends Controller
 {
-    private function rules(?Siswa $siswa = null): array
+    private function rules(): array
     {
         return [
-            'nis'           => 'required|max:20|unique:siswa,nis' . ($siswa ? ',' . $siswa->id : ''),
-            'nama'          => 'required|max:100',
-            'kelas'         => 'required|max:20',
-            'jenis_kelamin' => 'required|in:L,P',
+            'nama'          => ['required', 'max:100'],
+            'kelas'         => ['required', 'max:20'],
+            'jurusan'       => ['required', 'max:50'],
+            'jenis_kelamin' => ['required', 'in:L,P'],
+            'no_hp'         => ['required', 'regex:/^[0-9]{10,15}$/'],
         ];
     }
 
     private function messages(): array
     {
         return [
-            'nis.required'           => 'NIS wajib diisi.',
-            'nis.unique'             => 'NIS sudah terdaftar.',
             'nama.required'          => 'Nama wajib diisi.',
             'kelas.required'         => 'Kelas wajib diisi.',
+            'jurusan.required'       => 'Jurusan wajib diisi.',
             'jenis_kelamin.required' => 'Pilih jenis kelamin.',
+            'no_hp.required'         => 'No HP wajib diisi.',
+            'no_hp.regex'            => 'No HP harus berupa angka 10-15 digit.',
         ];
     }
 
@@ -34,8 +36,8 @@ class SiswaController extends Controller
             ->when($request->q, function ($query, $q) {
                 $query->where(function ($w) use ($q) {
                     $w->where('nama', 'like', "%$q%")
-                      ->orWhere('nis', 'like', "%$q%")
-                      ->orWhere('kelas', 'like', "%$q%");
+                      ->orWhere('kelas', 'like', "%$q%")
+                      ->orWhere('no_hp', 'like', "%$q%");
                 });
             })
             ->orderBy('nama')
@@ -52,9 +54,7 @@ class SiswaController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate($this->rules(), $this->messages());
-
-        Siswa::create($validated);
+        Siswa::create($request->validate($this->rules(), $this->messages()));
 
         return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil ditambahkan.');
     }
@@ -73,9 +73,7 @@ class SiswaController extends Controller
 
     public function update(Request $request, Siswa $siswa)
     {
-        $validated = $request->validate($this->rules($siswa), $this->messages());
-
-        $siswa->update($validated);
+        $siswa->update($request->validate($this->rules(), $this->messages()));
 
         return redirect()->route('siswa.index')->with('success', 'Data siswa berhasil diubah.');
     }

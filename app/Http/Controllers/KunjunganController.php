@@ -14,24 +14,24 @@ class KunjunganController extends Controller
     private function rules(): array
     {
         return [
-            'siswa_id'          => 'required|exists:siswa,id',
-            'obat_id'           => 'required|exists:obat,id',
-            'tanggal_kunjungan' => 'required|date',
-            'keluhan'           => 'required|string|max:500',
-            'tindakan'          => 'nullable|string|max:500',
-            'jumlah_obat'       => 'required|integer|min:1',
+            'siswa_id'          => ['required', 'exists:siswa,id'],
+            'obat_id'           => ['required', 'exists:obat,id'],
+            'tanggal_kunjungan' => ['required', 'date', 'before_or_equal:today'],
+            'keluhan'           => ['required', 'string', 'max:500'],
+            'jumlah_obat'       => ['required', 'integer', 'min:1'],
         ];
     }
 
     private function messages(): array
     {
         return [
-            'siswa_id.required'          => 'Pilih siswa yang berkunjung.',
-            'obat_id.required'           => 'Pilih obat yang diberikan.',
-            'tanggal_kunjungan.required' => 'Tanggal kunjungan wajib diisi.',
-            'keluhan.required'           => 'Keluhan wajib diisi.',
-            'jumlah_obat.required'       => 'Jumlah obat wajib diisi.',
-            'jumlah_obat.min'            => 'Jumlah obat minimal 1.',
+            'siswa_id.required'                 => 'Pilih siswa yang berkunjung.',
+            'obat_id.required'                  => 'Pilih obat yang diberikan.',
+            'tanggal_kunjungan.required'        => 'Tanggal kunjungan wajib diisi.',
+            'tanggal_kunjungan.before_or_equal' => 'Tanggal kunjungan tidak boleh melebihi hari ini.',
+            'keluhan.required'                  => 'Keluhan wajib diisi.',
+            'jumlah_obat.required'              => 'Jumlah obat wajib diisi.',
+            'jumlah_obat.min'                   => 'Jumlah obat minimal 1.',
         ];
     }
 
@@ -39,27 +39,32 @@ class KunjunganController extends Controller
     {
         $obat = Obat::lockForUpdate()->findOrFail($obatId);
 
-        if ($obat->stok < $jumlah) {
+        if ($obat->jumlah_stok < $jumlah) {
             throw ValidationException::withMessages([
-                'jumlah_obat' => "Stok {$obat->nama_obat} tidak cukup (sisa {$obat->stok} {$obat->satuan}).",
+                'jumlah_obat' => "Stok {$obat->nama_obat} tidak cukup (sisa {$obat->jumlah_stok} {$obat->satuan}).",
             ]);
         }
 
-        $obat->decrement('stok', $jumlah);
+        $obat->decrement('jumlah_stok', $jumlah);
+    }
+
+    public static function cari(Request $request)
+    {
+        return Kunjungan::with(['siswa', 'obat'])
+            ->when($request->q, function ($query, $q) {
+                $query->where(function ($w) use ($q) {
+                    $w->whereHas('siswa', fn ($s) => $s->where('nama', 'like', "%$q%"))
+                      ->orWhereHas('obat', fn ($o) => $o->where('nama_obat', 'like', "%$q%"))
+                      ->orWhere('keluhan', 'like', "%$q%");
+                });
+            });
     }
 
     public function index(Request $request)
     {
-        $dataKunjungan = Kunjungan::with(['siswa', 'obat'])
-            ->when($request->q, function ($query, $q) {
-                $query->where(function ($w) use ($q) {
-                    $w->whereHas('siswa', fn ($s) => $s->where('nama', 'like', "%$q%"))
-                      ->orWhere('keluhan', 'like', "%$q%");
-                });
-            })
-            ->when($request->dari, fn ($query, $d) => $query->whereDate('tanggal_kunjungan', '>=', $d))
-            ->when($request->sampai, fn ($query, $s) => $query->whereDate('tanggal_kunjungan', '<=', $s))
+        $dataKunjungan = self::cari($request)
             ->latest('tanggal_kunjungan')
+            ->latest('id')
             ->paginate(10)
             ->withQueryString();
 
@@ -106,7 +111,7 @@ class KunjunganController extends Controller
         $validated = $request->validate($this->rules(), $this->messages());
 
         DB::transaction(function () use ($validated, $kunjungan) {
-            Obat::where('id', $kunjungan->obat_id)->increment('stok', $kunjungan->jumlah_obat);
+            Obat::where('id', $kunjungan->obat_id)->increment('jumlah_stok', $kunjungan->jumlah_obat);
             $this->kurangiStok($validated['obat_id'], $validated['jumlah_obat']);
             $kunjungan->update($validated);
         });

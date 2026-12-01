@@ -10,30 +10,37 @@ class ObatController extends Controller
     private function rules(): array
     {
         return [
-            'nama_obat' => 'required|max:100',
-            'jenis'     => 'required|max:50',
-            'stok'      => 'required|integer|min:0',
-            'satuan'    => 'required|max:20',
+            'nama_obat'          => ['required', 'max:100'],
+            'kategori'           => ['required', 'max:50'],
+            'jumlah_stok'        => ['required', 'integer', 'min:0'],
+            'satuan'             => ['required', 'max:20'],
+            'tanggal_kadaluarsa' => ['required', 'date'],
         ];
     }
 
     private function messages(): array
     {
         return [
-            'nama_obat.required' => 'Nama obat wajib diisi.',
-            'jenis.required'     => 'Pilih jenis obat.',
-            'stok.required'      => 'Stok wajib diisi.',
-            'stok.integer'       => 'Stok harus berupa angka.',
-            'stok.min'           => 'Stok tidak boleh minus.',
-            'satuan.required'    => 'Satuan wajib diisi.',
+            'nama_obat.required'          => 'Nama obat wajib diisi.',
+            'kategori.required'           => 'Kategori wajib diisi.',
+            'jumlah_stok.required'        => 'Jumlah stok wajib diisi.',
+            'jumlah_stok.integer'         => 'Jumlah stok harus berupa angka.',
+            'jumlah_stok.min'             => 'Jumlah stok tidak boleh minus.',
+            'satuan.required'             => 'Satuan wajib diisi.',
+            'tanggal_kadaluarsa.required' => 'Tanggal kadaluarsa wajib diisi.',
+            'tanggal_kadaluarsa.date'     => 'Tanggal kadaluarsa tidak valid.',
         ];
     }
 
     public function index(Request $request)
     {
         $dataObat = Obat::query()
-            ->when($request->q, fn ($query, $q) => $query->where('nama_obat', 'like', "%$q%"))
-            ->when($request->jenis, fn ($query, $j) => $query->where('jenis', $j))
+            ->when($request->q, function ($query, $q) {
+                $query->where(function ($w) use ($q) {
+                    $w->where('nama_obat', 'like', "%$q%")
+                      ->orWhere('kategori', 'like', "%$q%");
+                });
+            })
             ->orderBy('nama_obat')
             ->paginate(10)
             ->withQueryString();
@@ -48,9 +55,7 @@ class ObatController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate($this->rules(), $this->messages());
-
-        Obat::create($validated);
+        Obat::create($request->validate($this->rules(), $this->messages()));
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil ditambahkan.');
     }
@@ -69,9 +74,7 @@ class ObatController extends Controller
 
     public function update(Request $request, Obat $obat)
     {
-        $validated = $request->validate($this->rules(), $this->messages());
-
-        $obat->update($validated);
+        $obat->update($request->validate($this->rules(), $this->messages()));
 
         return redirect()->route('obat.index')->with('success', 'Data obat berhasil diubah.');
     }

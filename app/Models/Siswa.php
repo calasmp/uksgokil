@@ -8,7 +8,7 @@ class Siswa extends Model
 {
     protected $table = 'siswa';
 
-    protected $fillable = ['nis', 'nama', 'kelas', 'jenis_kelamin'];
+    protected $fillable = ['nama', 'kelas', 'jurusan', 'jenis_kelamin', 'no_hp'];
 
     public function kunjungan()
     {

@@ -10,11 +10,9 @@ class ObatSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['nama_obat' => 'Paracetamol 500mg', 'jenis' => 'Tablet', 'stok' => 50,  'satuan' => 'tablet'],
-            ['nama_obat' => 'Antasida',          'jenis' => 'Tablet', 'stok' => 30,  'satuan' => 'tablet'],
-            ['nama_obat' => 'Minyak Kayu Putih', 'jenis' => 'Cair',   'stok' => 10,  'satuan' => 'botol'],
-            ['nama_obat' => 'Betadine',          'jenis' => 'P3K',    'stok' => 4,   'satuan' => 'botol'],
-            ['nama_obat' => 'Plester Luka',      'jenis' => 'P3K',    'stok' => 100, 'satuan' => 'pcs'],
+            ['nama_obat' => 'Paracetamol', 'kategori' => 'Obat Demam', 'jumlah_stok' => 50, 'satuan' => 'tablet', 'tanggal_kadaluarsa' => '2027-12-31'],
+            ['nama_obat' => 'Antasida', 'kategori' => 'Obat Maag', 'jumlah_stok' => 30, 'satuan' => 'tablet', 'tanggal_kadaluarsa' => '2027-10-31'],
+            ['nama_obat' => 'Plester Luka', 'kategori' => 'Perlengkapan P3K', 'jumlah_stok' => 100, 'satuan' => 'pcs', 'tanggal_kadaluarsa' => '2028-06-30'],
         ];
 
         foreach ($data as $row) {

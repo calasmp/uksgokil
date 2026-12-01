@@ -11,9 +11,10 @@ return new class extends Migration
         Schema::create('obat', function (Blueprint $table) {
             $table->id();
             $table->string('nama_obat', 100);
-            $table->string('jenis', 50);
-            $table->integer('stok')->default(0);
+            $table->string('kategori', 50);
+            $table->integer('jumlah_stok')->default(0);
             $table->string('satuan', 20);
+            $table->date('tanggal_kadaluarsa');
             $table->timestamps();
         });
     }

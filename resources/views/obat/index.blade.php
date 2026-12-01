@@ -11,19 +11,11 @@
     <div class="card-body">
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-4">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama obat...">
-            </div>
-            <div class="col-md-3">
-                <select name="jenis" class="form-select">
-                    <option value="">Semua jenis</option>
-                    @foreach (['Tablet', 'Sirup', 'Cair', 'Salep', 'P3K'] as $j)
-                        <option value="{{ $j }}" @selected(request('jenis') == $j)>{{ $j }}</option>
-                    @endforeach
-                </select>
+                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama obat / kategori...">
             </div>
             <div class="col-auto">
-                <button class="btn btn-outline-secondary"><i class="bi bi-funnel"></i> Filter</button>
-                @if (request('q') || request('jenis'))
+                <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cari</button>
+                @if (request('q'))
                     <a href="{{ route('obat.index') }}" class="btn btn-link">Reset</a>
                 @endif
             </div>
@@ -35,8 +27,9 @@
                     <tr>
                         <th>No</th>
                         <th>Nama Obat</th>
-                        <th>Jenis</th>
-                        <th>Stok</th>
+                        <th>Kategori</th>
+                        <th>Jumlah Stok</th>
+                        <th>Tanggal Kadaluarsa</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -45,9 +38,15 @@
                     <tr>
                         <td>{{ $dataObat->firstItem() + $loop->index }}</td>
                         <td>{{ $o->nama_obat }}</td>
-                        <td>{{ $o->jenis }}</td>
+                        <td>{{ $o->kategori }}</td>
                         <td>
-                            <span class="badge {{ $o->stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $o->stok }} {{ $o->satuan }}</span>
+                            <span class="badge {{ $o->jumlah_stok <= 5 ? 'bg-danger' : 'bg-success' }}">{{ $o->jumlah_stok }} {{ $o->satuan }}</span>
+                        </td>
+                        <td>
+                            {{ $o->tanggal_kadaluarsa->format('d-m-Y') }}
+                            @if ($o->tanggal_kadaluarsa->isPast())
+                                <span class="badge bg-danger">Kadaluarsa</span>
+                            @endif
                         </td>
                         <td class="text-nowrap">
                             <a href="{{ route('obat.show', $o) }}" class="btn btn-sm btn-info text-white">Detail</a>
@@ -62,7 +61,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted">Belum ada data obat.</td>
+                        <td colspan="6" class="text-center text-muted">Belum ada data obat.</td>
                     </tr>
                 @endforelse
                 </tbody>

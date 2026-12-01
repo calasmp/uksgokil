@@ -8,13 +8,10 @@ class Kunjungan extends Model
 {
     protected $table = 'kunjungan';
 
-    protected $fillable = [
-        'siswa_id', 'obat_id', 'tanggal_kunjungan',
-        'keluhan', 'tindakan', 'jumlah_obat',
-    ];
+    protected $fillable = ['siswa_id', 'obat_id', 'tanggal_kunjungan', 'keluhan', 'jumlah_obat'];
 
     protected $casts = [
-        'tanggal_kunjungan' => 'datetime',
+        'tanggal_kunjungan' => 'date',
     ];
 
     public function siswa()

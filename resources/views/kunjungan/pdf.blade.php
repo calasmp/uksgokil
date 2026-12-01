@@ -14,36 +14,38 @@
 <body>
     <h2>Laporan Kunjungan UKS</h2>
     <p class="sub">
-        Periode: {{ $dari ?? 'awal' }} s.d. {{ $sampai ?? 'sekarang' }} &middot; Dicetak {{ now()->format('d-m-Y H:i') }}
+        Dicetak {{ now()->format('d-m-Y H:i') }}
     </p>
     <table>
         <thead>
             <tr>
                 <th>No</th>
                 <th>Tanggal</th>
-                <th>NIS</th>
-                <th>Nama</th>
+                <th>Nama Siswa</th>
                 <th>Kelas</th>
+                <th>Jurusan</th>
                 <th>Keluhan</th>
                 <th>Obat</th>
                 <th>Jumlah</th>
-                <th>Tindakan</th>
             </tr>
         </thead>
         <tbody>
-        @foreach ($data as $k)
+        @forelse ($data as $k)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $k->tanggal_kunjungan->format('d-m-Y H:i') }}</td>
-                <td>{{ $k->siswa->nis }}</td>
+                <td>{{ $k->tanggal_kunjungan->format('d-m-Y') }}</td>
                 <td>{{ $k->siswa->nama }}</td>
                 <td>{{ $k->siswa->kelas }}</td>
+                <td>{{ $k->siswa->jurusan }}</td>
                 <td>{{ $k->keluhan }}</td>
                 <td>{{ $k->obat->nama_obat }}</td>
                 <td>{{ $k->jumlah_obat }} {{ $k->obat->satuan }}</td>
-                <td>{{ $k->tindakan ?? '-' }}</td>
             </tr>
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="8" style="text-align: center">Tidak ada data.</td>
+            </tr>
+        @endforelse
         </tbody>
     </table>
     <p>Total kunjungan: {{ $data->count() }}</p>
